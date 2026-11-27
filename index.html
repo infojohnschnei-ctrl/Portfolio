@@ -14,6 +14,7 @@ body{margin:0;background:#000}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 a{color:#FFFFFF;text-decoration:none}a:hover{color:#FFFFFF}
 .nl{color:#D4D4D4;transition:color .2s}.nl:hover{color:#FFFFFF}
+.navpill{transition:background .2s,color .2s}.navpill:hover{background:#262626;color:#FFFFFF}
 .ghost{transition:background .2s,border-color .2s}.ghost:hover{background:#141414;border-color:#3A3A3A}
 .solid{transition:opacity .2s}.solid:hover{opacity:.88}
 .card .tile{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .tile{transform:scale(1.02)}
@@ -28,9 +29,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3p
 <header style="position: sticky; top: 0; z-index: 20; padding: 20px 16px 0; display: flex; justify-content: center">
 <nav aria-label="Main" style="width: 100%; max-width: 640px; background: rgba(17,17,17,0.86); backdrop-filter: blur(16px); border-radius: 999px; padding: 8px 8px 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="#top" style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">John Schneider</a>
-<div class="nav-links" style="display: flex; gap: 28px">
-<a class="nl" href="#work" style="font-size: 14px">Work</a>
-<a class="nl" href="#about" style="font-size: 14px">About</a>
+<div class="nav-links" style="display: flex; gap: 4px">
+<a class="nl navpill" href="#work" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">Work</a>
+<a class="nl navpill" href="#about" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">About</a>
 </div>
 <a class="solid" href="#contact" style="font-size: 14px; font-weight: 500; color: #000000; background: #FFFFFF; border-radius: 999px; padding: 0 20px; height: 44px; display: inline-flex; align-items: center; white-space: nowrap">Start a project</a>
 </nav>
@@ -127,11 +128,15 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3p
 <a class="ghost" href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener" style="font-size: 14px; color: #FFFFFF; border: 1px solid #333333; border-radius: 999px; padding: 0 18px; height: 44px; display: inline-flex; align-items: center; box-sizing: border-box">Instagram</a>
 </div>
 </div>
-<div style="position: relative; z-index: 1; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px">
-<a class="solid" href="mailto:info.johnschnei@gmail.com?subject=New%20project" style="font-size: 16px; font-weight: 500; color: #000000; background: #FFFFFF; border-radius: 999px; padding: 0 28px; height: 54px; display: inline-flex; align-items: center; gap: 10px">Email me
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<span style="font-size: 14px; color: #8A8A8A">Or write directly to info.johnschnei@gmail.com</span>
-</div>
+<form id="cf" style="position: relative; z-index: 1; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Email address
+<input class="field" name="email" type="email" required="required" placeholder="you@company.com" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 0 16px; height: 50px"/></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Subject
+<input class="field" name="subject" type="text" required="required" placeholder="Launch video for…" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 0 16px; height: 50px"/></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Message
+<textarea class="field" name="message" required="required" rows="4" placeholder="What are you launching, and when?" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 14px 16px; resize: vertical"></textarea></label>
+<button class="solid" type="submit" style="font: inherit; font-size: 15px; font-weight: 500; color: #000000; background: #FFFFFF; border: none; border-radius: 999px; height: 48px; cursor: pointer; margin-top: 6px">Send message</button>
+</form>
 </div>
 </section>
 </main>
@@ -149,5 +154,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3p
 </footer>
 
 </div>
+<script>{const f=document.getElementById('cf');f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const subject=d.get('subject')||'New project';const body=(d.get('message')||'')+'\n\n— '+(d.get('email')||'');window.location.href='mailto:info.johnschnei@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});}</script>
 </body>
 </html>

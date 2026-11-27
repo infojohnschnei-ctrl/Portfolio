@@ -10,6 +10,7 @@
 body{margin:0;background:#000}
 a{color:#FFFFFF;text-decoration:none}a:hover{color:#FFFFFF}
 .nl{color:#D4D4D4;transition:color .2s}.nl:hover{color:#FFFFFF}
+.navpill{transition:background .2s,color .2s}.navpill:hover{background:#262626;color:#FFFFFF}
 .solid{transition:opacity .2s}.solid:hover{opacity:.88}
 .legal h1{font-weight:500;font-size:clamp(36px,5vw,56px);letter-spacing:-0.035em;line-height:1.05;color:#FFFFFF;margin:0 0 40px}
 .legal h2{font-weight:500;font-size:19px;letter-spacing:-0.01em;color:#FFFFFF;margin:40px 0 12px}
@@ -26,9 +27,9 @@ a:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
 <header style="position: sticky; top: 0; z-index: 20; padding: 20px 16px 0; display: flex; justify-content: center">
 <nav aria-label="Main" style="width: 100%; max-width: 640px; background: rgba(17,17,17,0.86); backdrop-filter: blur(16px); border-radius: 999px; padding: 8px 8px 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
 <a href="index.html" style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">John Schneider</a>
-<div class="nav-links" style="display: flex; gap: 28px">
-<a class="nl" href="index.html#work" style="font-size: 14px">Work</a>
-<a class="nl" href="index.html#about" style="font-size: 14px">About</a>
+<div class="nav-links" style="display: flex; gap: 4px">
+<a class="nl navpill" href="index.html#work" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">Work</a>
+<a class="nl navpill" href="index.html#about" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">About</a>
 </div>
 <a class="solid" href="index.html#contact" style="font-size: 14px; font-weight: 500; color: #000000; background: #FFFFFF; border-radius: 999px; padding: 0 20px; height: 44px; display: inline-flex; align-items: center; white-space: nowrap">Start a project</a>
 </nav>
