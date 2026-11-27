@@ -154,6 +154,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3p
 </footer>
 
 </div>
-<script>{const f=document.getElementById('cf');f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);const subject=d.get('subject')||'New project';const body=(d.get('message')||'')+'\n\n— '+(d.get('email')||'');window.location.href='mailto:info.johnschnei@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});}</script>
+<script>{const f=document.getElementById('cf');const b=f.querySelector('button[type=submit]');const label=b.textContent;
+f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);b.disabled=true;b.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/info.johnschnei@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:d.get('email'),_replyto:d.get('email'),_subject:'Website: '+(d.get('subject')||'New project'),subject:d.get('subject'),message:d.get('message'),_template:'table'})});
+const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
+f.reset();b.textContent='Thanks! I’ll get back to you soon.';setTimeout(()=>{b.disabled=false;b.textContent=label},6000);}
+catch(err){b.disabled=false;b.textContent='Something went wrong – email me at info.johnschnei@gmail.com';setTimeout(()=>{b.textContent=label},8000);}});}</script>
 </body>
 </html>
