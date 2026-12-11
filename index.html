@@ -2,163 +2,248 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>John Schneider – Motion Designer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Schneider – Motion Designer</title>
 <meta name="description" content="Cinematic launch films and UI animations for AI companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&amp;family=Inter:wght@400;500&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, cinematic, confident
+   IDEA a launch film's title cards: olive glass light, film grain, thin headlines
+   PICTURE the olive glass ribbons behind the hero and the closing call to action
+   COLOUR deep olive black, cream ink, one lime accent for the main action
+   TYPE Inter Tight light for display, Inter for text, Geist Mono for labels */
+:root{--bg:#070C07;--bg2:#0C140B;--ink:#EEF1E8;--muted:#A3AD9C;--dim:#7D8877;--line:rgba(238,241,232,.10);--line2:rgba(238,241,232,.16);--lime:#C5E88A;--lime-ink:#0B1A08}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.display{font-family:'Inter Tight',Inter,sans-serif;font-weight:300;letter-spacing:-0.045em;line-height:1.02;margin:0;text-wrap:balance}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,20px)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:40;padding:16px 16px 0;display:flex;justify-content:center}
+nav{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:rgba(9,16,9,.62);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{font-family:'Inter Tight',sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.01em;white-space:nowrap}
+.navlinks{display:flex;gap:2px}
+.navlinks a{font-size:14px;color:#D5DBCF;padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
+.navlinks a:hover{background:rgba(238,241,232,.08);color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s,opacity .2s}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{opacity:.9}
+.btn-cream{background:#F3EEDF;color:#0B1208}
+.btn-cream:hover{opacity:.9}
+.btn-ghost{background:rgba(238,241,232,.06);color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(238,241,232,.12)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,980px);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url(hero-bg.jpg) center/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 50% 50%,rgba(5,10,5,.35),rgba(5,10,5,0) 70%),linear-gradient(to bottom,rgba(7,12,7,.25),rgba(7,12,7,0) 30%,rgba(7,12,7,0) 70%,var(--bg))}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
+.hero-inner{padding:140px 20px 120px;display:flex;flex-direction:column;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(9,16,9,.5);border:1px solid var(--line2);backdrop-filter:blur(10px);color:#D5DBCF;font-size:13px;transition:background .2s}
+.badge:hover{background:rgba(9,16,9,.75)}
+.badge b{background:#F3EEDF;color:#0B1208;border-radius:999px;padding:3px 10px;font-weight:500;font-size:12px}
+.hero h1{font-size:clamp(44px,7vw,96px);max-width:900px;margin-top:28px}
+.hero p{font-size:clamp(16px,1.4vw,18px);color:#C9D1C2;max-width:520px;margin:24px 0 0}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+
+/* work */
+section.block{padding-top:140px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px}
+.head h2{font-size:clamp(36px,4.4vw,60px)}
+.head p{color:var(--muted);margin:0;max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px 24px}
+.card{display:flex;flex-direction:column;gap:18px}
+.frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.frame img,.frame video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .frame img,.card:hover .frame video{transform:scale(1.025)}
+.meta{display:flex;flex-direction:column;gap:6px}
+.meta .mono{color:var(--dim)}
+.meta .title{font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:400;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.meta .title svg{opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
+.card:hover .meta .title svg{opacity:1;transform:none}
+.meta .desc{color:var(--muted);font-size:15px;max-width:520px}
+
+
+/* light work band */
+.light{margin:12px 12px 0;padding:110px 0 120px;border-radius:32px;background:#F4F3EE;color:#0E140D}
+.light .head p{color:#5D6857}
+.light .frame{border-color:rgba(14,20,13,.10);background:#E9E8E1;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 20px 40px -24px rgba(14,20,13,.25)}
+.light .meta .mono{color:#7A8474}
+.light .meta .desc{color:#5D6857}
+.light a:focus-visible{outline-color:#3F6B1F}
+@media (max-width:640px){.light{margin:100px 8px 0;padding:72px 0 80px;border-radius:24px}}
+
+/* about */
+.about{display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(197,232,138,.05),rgba(238,241,232,.02))}
+.about img{width:150px;height:150px;border-radius:18px;object-fit:cover;flex:none}
+.about .txt{flex:1 1 320px}
+.about .name{font-family:'Inter Tight',sans-serif;font-size:24px;font-weight:400;letter-spacing:-0.02em}
+.about .role{color:var(--muted);font-size:15px;margin-top:2px}
+.about p{color:#C9D1C2;margin:14px 0 0;max-width:560px;font-size:17px}
+
+/* contact */
+.contact{position:relative;margin-top:160px;padding-block:150px 130px;overflow:hidden;isolation:isolate}
+.contact-bg{position:absolute;inset:0;z-index:-2;background:url(contact-bg.jpg) center/cover no-repeat}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,var(--bg),rgba(7,12,7,0) 25%,rgba(7,12,7,0) 75%,var(--bg))}
+.contact .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
+.contact h2{font-size:clamp(40px,6vw,84px)}
+.contact .intro p{color:#C9D1C2;margin:20px 0 0;max-width:460px;font-size:17px}
+.glass{max-width:640px;margin:48px auto 0;padding:28px;border-radius:26px;background:rgba(9,16,9,.55);border:1px solid var(--line2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(4,8,4,.6);border:1px solid var(--line2);border-radius:14px;padding:0 16px;height:50px;transition:border-color .2s}
+textarea{height:auto;padding:14px 16px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#6E7A69}
+input:focus,textarea:focus{outline:none;border-color:rgba(197,232,138,.6)}
+.glass .btn{justify-content:center;height:50px;font-size:15px;border:none;cursor:pointer;margin-top:4px}
+.direct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:26px;color:var(--muted);font-size:14px}
+.direct a{color:var(--ink)}
+.direct .sep{opacity:.4}
+
+/* footer */
+footer{padding:36px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:28px}
+footer nav{all:unset;display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:640px){.navlinks{display:none}.hero-inner{padding-top:120px}.statement{padding-block:110px}section.block{padding-top:110px}.about{padding:20px}.about img{width:110px;height:110px}.glass{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#000}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-a{color:#FFFFFF;text-decoration:none}a:hover{color:#FFFFFF}
-.nl{color:#D4D4D4;transition:color .2s}.nl:hover{color:#FFFFFF}
-.navpill{transition:background .2s,color .2s}.navpill:hover{background:#262626;color:#FFFFFF}
-.ghost{transition:background .2s,border-color .2s}.ghost:hover{background:#141414;border-color:#3A3A3A}
-.solid{transition:opacity .2s}.solid:hover{opacity:.88}
-.card .tile{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .tile{transform:scale(1.02)}
-.field{transition:border-color .2s}.field:focus{outline:none;border-color:#5A5A5A}
-.field::placeholder{color:#6B6B6B}
-a:focus-visible,button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
-@media (max-width:640px){.nav-links{display:none !important}}
-@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
-</style>
-<div style="position: relative; overflow-x: clip; font-family: Inter, system-ui, sans-serif; color: #EDEDED; background: #000000; min-height: 100vh; -webkit-font-smoothing: antialiased">
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<header style="position: sticky; top: 0; z-index: 20; padding: 20px 16px 0; display: flex; justify-content: center">
-<nav aria-label="Main" style="width: 100%; max-width: 640px; background: rgba(17,17,17,0.86); backdrop-filter: blur(16px); border-radius: 999px; padding: 8px 8px 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box">
-<a href="#top" style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">John Schneider</a>
-<div class="nav-links" style="display: flex; gap: 4px">
-<a class="nl navpill" href="#work" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">Work</a>
-<a class="nl navpill" href="#about" style="font-size: 14px; padding: 10px 16px; border-radius: 999px">About</a>
-</div>
-<a class="solid" href="#contact" style="font-size: 14px; font-weight: 500; color: #000000; background: #FFFFFF; border-radius: 999px; padding: 0 20px; height: 44px; display: inline-flex; align-items: center; white-space: nowrap">Start a project</a>
+<header>
+<nav aria-label="Main">
+<a class="brand" href="#top">John Schneider</a>
+<div class="navlinks"><a href="#work">Work</a><a href="#about">About</a></div>
+<a class="btn btn-cream" href="#contact">Start a project</a>
 </nav>
 </header>
 
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; height: 920px; z-index: 0; pointer-events: none; overflow: hidden; -webkit-mask-image: radial-gradient(65% 85% at 82% 18%, #000 25%, transparent 78%); mask-image: radial-gradient(65% 85% at 82% 18%, #000 25%, transparent 78%)">
-<div style="position: absolute; inset: -60px; filter: blur(36px); opacity: 0.62; background: radial-gradient(28% 34% at 74% 30%, rgba(237,230,211,0.75) 0%, rgba(237,230,211,0) 70%), radial-gradient(40% 55% at 88% 14%, rgba(185,219,152,0.55) 0%, rgba(185,219,152,0) 70%), radial-gradient(60% 70% at 72% 40%, rgba(46,110,80,0.85) 0%, rgba(46,110,80,0) 72%), radial-gradient(80% 90% at 90% 10%, rgba(20,62,46,0.9) 0%, rgba(20,62,46,0) 80%)"></div>
-<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28; mix-blend-mode: overlay"><filter id="grain1"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain1)"></rect></svg>
-</div>
-<main style="position: relative; z-index: 1">
-<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 0">
-<a class="ghost" href="https://x.com/JohnSchnei99310/status/2125996460693229617/video/1" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid #262626; border-radius: 999px; padding: 4px 14px 4px 4px; font-size: 13px; color: #D4D4D4">
-<span style="background: #FFFFFF; color: #000000; border-radius: 999px; padding: 3px 10px; font-weight: 500">New</span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">Linear spec ad</span>
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<h1 style="font-weight: 500; font-size: clamp(44px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF; margin: 28px 0 0; max-width: 720px; text-wrap: balance">Cinematic launch films for AI companies</h1>
-<p style="font-size: 18px; line-height: 1.55; color: #9A9A9A; margin: 24px 0 0; max-width: 480px">Launch videos and UI animations that make complex products feel simple, sharp and worth sharing.</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px">
-<a class="solid" href="#contact" style="font-size: 15px; font-weight: 500; color: #000000; background: #FFFFFF; border-radius: 999px; padding: 0 22px; height: 46px; display: inline-flex; align-items: center">Start a project</a>
-<a class="ghost" href="#work" style="font-size: 15px; font-weight: 500; color: #FFFFFF; border: 1px solid #333333; border-radius: 999px; padding: 0 22px; height: 46px; display: inline-flex; align-items: center; box-sizing: border-box">See work</a>
-</div>
-
-</section>
-
-<section id="work" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px 0">
-<h2 style="font-weight: 500; font-size: clamp(32px, 3.6vw, 44px); letter-spacing: -0.03em; line-height: 1.05; color: #FFFFFF; margin: 0">Selected work</h2>
-<p style="font-size: 17px; color: #9A9A9A; margin: 12px 0 48px">Launch films, spec ads and client work for AI companies</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 24px">
-
-<a class="card" href="https://x.com/JohnSchnei99310/status/2118700990601863180/video/1" target="_blank" rel="noopener" style=" display: flex; flex-direction: column; gap: 20px">
-<div style="border-radius: 20px; overflow: hidden; border: 1px solid #161616"><img class="tile" src="perplexity-hq.jpg" alt="Still from the Perplexity Computer film" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"/></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: #8A8A8A">Motion design · Spec ad</span>
-<span style="font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF">Perplexity Computer</span>
-<span style="font-size: 15px; line-height: 1.55; color: #9A9A9A; max-width: 560px">A spec ad for Perplexity Computer that doesn’t look like every other AI ad.</span>
-</div>
-</a>
-
-<a class="card" href="https://x.com/JohnSchnei99310/status/2125996460693229617/video/1" target="_blank" rel="noopener" style=" display: flex; flex-direction: column; gap: 20px">
-<div style="border-radius: 20px; overflow: hidden; border: 1px solid #161616"><img class="tile" src="linear-hq.jpg" alt="Still from the Linear film" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"/></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: #8A8A8A">Motion design · Spec ad</span>
-<span style="font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF">Linear</span>
-<span style="font-size: 15px; line-height: 1.55; color: #9A9A9A; max-width: 560px">A spec launch film imagining Linear’s next release.</span>
-</div>
-</a>
-
-<a class="card" href="https://x.com/JohnSchnei99310/status/2103167869328732274/video/1" target="_blank" rel="noopener" style=" display: flex; flex-direction: column; gap: 20px">
-<div style="border-radius: 20px; overflow: hidden; border: 1px solid #161616"><img class="tile" src="highbeam-hq.jpg" alt="Still from the Highbeam × Luma film" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"/></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: #8A8A8A">Client work · Launch film</span>
-<span style="font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF">Highbeam × Luma</span>
-<span style="font-size: 15px; line-height: 1.55; color: #9A9A9A; max-width: 560px">Launch film for Luma, the AI finance assistant inside Highbeam.</span>
-</div>
-</a>
-
-<a class="card" href="https://x.com/JohnSchnei99310/status/2079316082095980939/video/1" target="_blank" rel="noopener" style=" display: flex; flex-direction: column; gap: 20px">
-<div style="border-radius: 20px; overflow: hidden; border: 1px solid #161616"><img class="tile" src="vercel-hq.jpg" alt="Still from the Vercel film" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"/></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: #8A8A8A">Motion design · Spec ad</span>
-<span style="font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF">Vercel</span>
-<span style="font-size: 15px; line-height: 1.55; color: #9A9A9A; max-width: 560px">A spec ad for Vercel about shipping and collaborating as a team.</span>
-</div>
-</a>
-
-</div>
-</section>
-
-
-<section id="about" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px 0">
-<h2 style="font-weight: 500; font-size: clamp(32px, 3.6vw, 44px); letter-spacing: -0.03em; line-height: 1.05; color: #FFFFFF; margin: 0">About</h2>
-<p style="font-size: 17px; color: #9A9A9A; margin: 12px 0 48px">You work with me directly, from first call to final export</p>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #0B0B0B; border: 1px solid #161616; border-radius: 20px; padding: 28px">
-<img src="portrait.jpg" alt="Portrait of John Schneider" style="width: 140px; height: 140px; border-radius: 16px; object-fit: cover; flex: none"/>
-<div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 19px; font-weight: 500; color: #FFFFFF">John Schneider</div>
-<div style="font-size: 15px; color: #9A9A9A; margin-top: 4px">Motion designer</div>
-<p style="font-size: 16px; line-height: 1.6; color: #C4C4C4; margin: 16px 0 0; max-width: 560px">I create cinematic launch videos for AI companies, from storyboard to animation and sound.</p>
+<main>
+<section class="hero" id="top">
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-inner">
+<a class="badge" href="https://x.com/JohnSchnei99310/status/2125996460693229617/video/1" target="_blank" rel="noopener"><b>New</b><span class="mono" style="font-size:11px">Linear spec ad</span>
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<h1 class="display">Cinematic launch films for AI companies</h1>
+<p>Launch videos and UI animations that make complex products feel simple, sharp and worth sharing.</p>
+<div class="ctas">
+<a class="btn btn-lime" href="#contact">Start a project
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="btn btn-ghost" href="#work">See work</a>
 </div>
 </div>
 </section>
 
-<section id="contact" style="max-width: 1240px; margin: 0 auto; padding: 140px 32px 120px">
-<div style="position: relative; overflow: hidden; background: #0B0B0B; border: 1px solid #161616; border-radius: 28px; padding: clamp(28px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px">
-<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 0; pointer-events: none">
-<div style="position: absolute; left: -10%; bottom: -40%; width: 70%; height: 120%; filter: blur(40px); opacity: 0.45; background: radial-gradient(35% 30% at 40% 60%, rgba(237,230,211,0.6) 0%, rgba(237,230,211,0) 70%), radial-gradient(60% 55% at 45% 60%, rgba(46,110,80,0.8) 0%, rgba(46,110,80,0) 75%)"></div>
-<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; mix-blend-mode: overlay"><filter id="grain2"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain2)"></rect></svg>
+
+<section class="block" id="work"><div class="wrap">
+<div class="head">
+<h2 class="display">Selected work</h2>
+<p>Launch films, spec ads and client work for AI companies.</p>
 </div>
-<div style="position: relative; z-index: 1; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.035em; line-height: 1.02; color: #FFFFFF; margin: 0; text-wrap: balance">Got a launch coming up?</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #9A9A9A; margin: 0; max-width: 400px">Tell me what you’re launching and when, and I’ll get back to you.</p>
-<a href="mailto:info.johnschnei@gmail.com" style="font-size: 17px; font-weight: 500; color: #FFFFFF; margin-top: 8px; overflow-wrap: anywhere">info.johnschnei@gmail.com</a>
-<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px">
-<a class="ghost" href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener" style="font-size: 14px; color: #FFFFFF; border: 1px solid #333333; border-radius: 999px; padding: 0 18px; height: 44px; display: inline-flex; align-items: center; box-sizing: border-box">X / Twitter</a>
-<a class="ghost" href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener" style="font-size: 14px; color: #FFFFFF; border: 1px solid #333333; border-radius: 999px; padding: 0 18px; height: 44px; display: inline-flex; align-items: center; box-sizing: border-box">Instagram</a>
+<div class="grid">
+
+<a class="card" href="https://x.com/JohnSchnei99310/status/2118700990601863180/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="perplexity-preview.mp4" poster="perplexity-hq.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the Perplexity Computer film"></video></div>
+<div class="meta"><span class="mono">Motion design · Spec ad</span>
+<span class="title">Perplexity Computer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A spec ad for Perplexity Computer that doesn’t look like every other AI ad.</span></div>
+</a>
+
+<a class="card" href="https://x.com/JohnSchnei99310/status/2125996460693229617/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="linear-preview.mp4" poster="linear-hq.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the Linear film"></video></div>
+<div class="meta"><span class="mono">Motion design · Spec ad</span>
+<span class="title">Linear <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A spec launch film imagining Linear’s next release.</span></div>
+</a>
+
+<a class="card" href="https://x.com/JohnSchnei99310/status/2076623816197869708/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="chatbase-preview2.mp4" poster="chatbase-poster.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the Chatbase film"></video></div>
+<div class="meta"><span class="mono">Motion design · Product film</span>
+<span class="title">Chatbase <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A concept product film about the leads businesses lose while they’re busy.</span></div>
+</a>
+
+<a class="card" href="https://x.com/JohnSchnei99310/status/2079316082095980939/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="vercel-preview.mp4" poster="vercel-hq.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the Vercel film"></video></div>
+<div class="meta"><span class="mono">Motion design · Spec ad</span>
+<span class="title">Vercel <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A spec ad for Vercel about shipping and collaborating as a team.</span></div>
+</a>
+
 </div>
 </div>
-<form id="cf" style="position: relative; z-index: 1; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Email address
-<input class="field" name="email" type="email" required="required" placeholder="you@company.com" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 0 16px; height: 50px"/></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Subject
-<input class="field" name="subject" type="text" required="required" placeholder="Launch video for…" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 0 16px; height: 50px"/></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #9A9A9A">Message
-<textarea class="field" name="message" required="required" rows="4" placeholder="What are you launching, and when?" style="font: inherit; font-size: 16px; color: #FFFFFF; background: #000000; border: 1px solid #262626; border-radius: 14px; padding: 14px 16px; resize: vertical"></textarea></label>
-<button class="solid" type="submit" style="font: inherit; font-size: 15px; font-weight: 500; color: #000000; background: #FFFFFF; border: none; border-radius: 999px; height: 48px; cursor: pointer; margin-top: 6px">Send message</button>
+</section>
+
+<section class="block wrap" id="about">
+<div class="head">
+<h2 class="display">About</h2>
+<p>You work with me directly, from first call to final export.</p>
+</div>
+<div class="about">
+<img src="portrait.jpg" alt="Portrait of John Schneider"/>
+<div class="txt">
+<div class="name">John Schneider</div>
+<div class="role">Motion designer</div>
+<p>I create cinematic launch videos for AI companies, from storyboard to animation and sound.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="contact-bg" aria-hidden="true"></div>
+<div class="wrap">
+<div class="intro">
+<span class="mono" style="color:#C9D1C2">Contact</span>
+<h2 class="display" style="margin-top:16px">Got a launch coming up?</h2>
+<p>Tell me what you’re launching and when, and I’ll get back to you.</p>
+</div>
+<form id="cf" class="glass">
+<div class="row">
+<label>Email address<input name="email" type="email" required placeholder="you@company.com"></label>
+<label>Subject<input name="subject" type="text" required placeholder="Launch video for…"></label>
+</div>
+<label>Message<textarea name="message" required rows="4" placeholder="What are you launching, and when?"></textarea></label>
+<button class="btn btn-lime" type="submit">Send message</button>
 </form>
+<div class="direct">
+<a href="mailto:info.johnschnei@gmail.com">info.johnschnei@gmail.com</a><span class="sep">·</span>
+<a href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener">X / Twitter</a><span class="sep">·</span>
+<a href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener">Instagram</a>
+</div>
 </div>
 </section>
 </main>
 
-<footer style="max-width: 1240px; margin: 0 auto; padding: 0 32px 40px">
-<div style="border-top: 1px solid #161616; padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #8A8A8A">
+<footer>
+<div class="wrap">
 <span>© 2026 John Schneider</span>
-<div style="display: flex; gap: 24px; flex-wrap: wrap">
-<a class="nl" href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener" style="color: #8A8A8A">X</a>
-<a class="nl" href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener" style="color: #8A8A8A">Instagram</a>
-<a class="nl" href="imprint.html" style="color: #8A8A8A">Imprint</a>
-<a class="nl" href="privacy.html" style="color: #8A8A8A">Privacy policy</a>
-</div>
+<nav aria-label="Footer">
+<a href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener">X</a>
+<a href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener">Instagram</a>
+<a href="imprint.html">Imprint</a>
+<a href="privacy.html">Privacy policy</a>
+</nav>
 </div>
 </footer>
 
-</div>
 <script>{const f=document.getElementById('cf');const b=f.querySelector('button[type=submit]');const label=b.textContent;
 f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);b.disabled=true;b.textContent='Sending…';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'e350c056-2668-4161-bd17-b9fbeea7b912',subject:'Website: '+(d.get('subject')||'New project'),from_name:'john-schnei.de',email:d.get('email'),replyto:d.get('email'),message:d.get('message'),botcheck:''})});
 const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||'failed');
 f.reset();b.textContent='Thanks! I’ll get back to you soon.';setTimeout(()=>{b.disabled=false;b.textContent=label},6000);}
 catch(err){console.error(err);b.disabled=false;b.textContent='Something went wrong – email me at info.johnschnei@gmail.com';setTimeout(()=>{b.textContent=label},8000);}});}</script>
+<script>{const vids=document.querySelectorAll('video.pv');const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.35});vids.forEach(v=>io.observe(v));}}</script>
 </body>
 </html>
