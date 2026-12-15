@@ -105,6 +105,16 @@ input,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(4,8,
 textarea{height:auto;padding:14px 16px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#6E7A69}
 input:focus,textarea:focus{outline:none;border-color:rgba(197,232,138,.6)}
+.budget{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.budget legend{padding:0;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.budget legend span{color:#6E7A69}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{display:block;position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none;height:auto}
+.chip span{display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;border:1px solid var(--line2);background:rgba(4,8,4,.6);color:var(--ink);font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.chip:hover span{border-color:rgba(238,241,232,.3)}
+.chip input:checked+span{background:var(--lime);border-color:var(--lime);color:#0B120A;font-weight:500}
+.chip input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
 .glass .btn{justify-content:center;height:50px;font-size:15px;border:none;cursor:pointer;margin-top:4px}
 .direct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:26px;color:var(--muted);font-size:14px}
 .direct a{color:var(--ink)}
@@ -225,11 +235,14 @@ footer a:hover{color:var(--ink)}
 <p>Tell me what you’re launching and when, and I’ll get back to you.</p>
 </div>
 <form id="cf" class="glass">
-<div class="row">
 <label>Email address<input name="email" type="email" required placeholder="you@company.com"></label>
-<label>Company<input name="company" type="text" autocomplete="organization" placeholder="Your company"></label>
-</div>
 <label>Message<textarea name="message" required rows="4" placeholder="What are you launching, and when?"></textarea></label>
+<fieldset class="budget"><legend>Budget <span>· projects start at €5k</span></legend>
+<div class="chips">
+<label class="chip"><input type="radio" name="budget" value="€5–10k" required><span>€5–10k</span></label>
+<label class="chip"><input type="radio" name="budget" value="€10–15k"><span>€10–15k</span></label>
+<label class="chip"><input type="radio" name="budget" value="€25k+"><span>€25k+</span></label>
+</div></fieldset>
 <button class="btn btn-lime" type="submit">Send message</button>
 </form>
 <div class="direct">
@@ -255,7 +268,7 @@ footer a:hover{color:var(--ink)}
 
 <script>{const f=document.getElementById('cf');const b=f.querySelector('button[type=submit]');const label=b.textContent;
 f.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(f);b.disabled=true;b.textContent='Sending…';
-try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'e350c056-2668-4161-bd17-b9fbeea7b912',subject:'Website: '+(d.get('company')||'New project'),company:d.get('company')||'–',from_name:'john-schnei.de',email:d.get('email'),replyto:d.get('email'),message:d.get('message'),botcheck:''})});
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'e350c056-2668-4161-bd17-b9fbeea7b912',subject:'Website: New project · '+(d.get('budget')||'no budget'),budget:d.get('budget')||'–',from_name:'john-schnei.de',email:d.get('email'),replyto:d.get('email'),message:d.get('message'),botcheck:''})});
 const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||'failed');
 f.reset();b.textContent='Thanks! I’ll get back to you soon.';setTimeout(()=>{b.disabled=false;b.textContent=label},6000);}
 catch(err){console.error(err);b.disabled=false;b.textContent='Something went wrong – email me at info.johnschnei@gmail.com';setTimeout(()=>{b.textContent=label},8000);}});}</script>
