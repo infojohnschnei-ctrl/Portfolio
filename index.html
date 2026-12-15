@@ -59,14 +59,16 @@ section.block{padding-top:140px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px}
 .head h2{font-size:clamp(36px,4.4vw,60px)}
 .head p{color:var(--muted);margin:0;max-width:360px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:44px}}
 .card{display:flex;flex-direction:column;gap:18px}
-.frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
 .frame img,.frame video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .card:hover .frame img,.card:hover .frame video{transform:scale(1.025)}
 .meta{display:flex;flex-direction:column;gap:6px}
 .meta .mono{color:var(--dim)}
-.meta .title{font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:400;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.meta .title{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:400;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
 .meta .title svg{opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s}
 .card:hover .meta .title svg{opacity:1;transform:none}
 .meta .desc{color:var(--muted);font-size:15px;max-width:520px}
@@ -153,6 +155,13 @@ footer a:hover{color:var(--ink)}
 </div>
 <div class="grid">
 
+<a class="card" href="https://x.com/JohnSchnei99310/status/2132814810857312419/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="chatgpt-preview.mp4" poster="chatgpt-poster.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the ChatGPT film"></video></div>
+<div class="meta"><span class="mono">Motion design · Spec ad</span>
+<span class="title">ChatGPT <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A spec ad for ChatGPT about turning an idea into a brand.</span></div>
+</a>
+
 <a class="card" href="https://x.com/JohnSchnei99310/status/2118700990601863180/video/1" target="_blank" rel="noopener">
 <div class="frame"><video class="pv" src="perplexity-preview.mp4" poster="perplexity-hq.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the Perplexity Computer film"></video></div>
 <div class="meta"><span class="mono">Motion design · Spec ad</span>
@@ -179,6 +188,13 @@ footer a:hover{color:var(--ink)}
 <div class="meta"><span class="mono">Motion design · Spec ad</span>
 <span class="title">Vercel <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
 <span class="desc">A spec ad for Vercel about shipping and collaborating as a team.</span></div>
+</a>
+
+<a class="card" href="https://x.com/JohnSchnei99310/status/2053904004006936876/video/1" target="_blank" rel="noopener">
+<div class="frame"><video class="pv" src="rig-preview.mp4" poster="rig-poster.jpg" muted loop playsinline preload="metadata" aria-label="Preview of the RIG AI film"></video></div>
+<div class="meta"><span class="mono">Motion design · Launch film</span>
+<span class="title">RIG AI <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+<span class="desc">A launch film for RIG, local AI that runs entirely on your machine.</span></div>
 </a>
 
 </div>
