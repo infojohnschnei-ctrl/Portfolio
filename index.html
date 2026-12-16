@@ -54,6 +54,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero p{font-size:clamp(16px,1.4vw,18px);color:#C9D1C2;max-width:520px;margin:24px 0 0}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 
+/* clients */
+.clients{padding:56px 24px 0;text-align:center}
+.clients .mono{color:var(--dim);margin:0 0 26px}
+.clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 72px}
+.clients img{display:block;width:auto;opacity:.72;transition:opacity .25s}
+.clients img:hover{opacity:1}
+.l-shell{height:40px}.l-parloa{height:30px}.l-highbeam{height:26px}
+.clients+section.block{padding-top:120px}
+@media(max-width:640px){.clients ul{gap:24px 44px}.l-shell{height:32px}.l-parloa{height:24px}.l-highbeam{height:21px}}
+
 /* work */
 section.block{padding-top:140px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px}
@@ -155,6 +165,15 @@ footer a:hover{color:var(--ink)}
 <a class="btn btn-ghost" href="#work">See work</a>
 </div>
 </div>
+</section>
+
+<section class="clients" aria-label="Clients">
+<p class="mono">Trusted by</p>
+<ul>
+<li><img src="logo-shell.png" alt="Shell" class="l-shell"></li>
+<li><img src="logo-parloa.png" alt="Parloa" class="l-parloa"></li>
+<li><img src="logo-highbeam.png" alt="Highbeam" class="l-highbeam"></li>
+</ul>
 </section>
 
 
