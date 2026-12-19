@@ -129,9 +129,12 @@ input:focus,textarea:focus{outline:none;border-color:rgba(242,242,242,.6)}
 .dd-list li[aria-selected="true"]{background:rgba(242,242,242,.12)}
 .dd-list .dd-note{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#707070;cursor:default;padding:8px 12px 6px}
 .glass .btn{justify-content:center;height:50px;font-size:15px;cursor:pointer;margin-top:4px}
-.direct{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:26px;color:var(--muted);font-size:14px}
+.direct{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;align-items:center;margin-top:26px;color:var(--muted);font-size:14px}
 .direct a{color:var(--ink)}
 .direct .sep{opacity:.4}
+.direct .ico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#8A8A8A;transition:color .2s,background .2s}
+.direct .ico:hover{color:#FFFFFF;background:rgba(242,242,242,.08)}
+.direct .ico svg{display:block}
 
 /* footer */
 footer{padding:36px 0 40px}
@@ -275,9 +278,9 @@ footer a:hover{color:var(--ink)}
 </form>
 <div class="direct">
 <a href="mailto:info.johnschnei@gmail.com">info.johnschnei@gmail.com</a><span class="sep">·</span>
-<a href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener">X / Twitter</a><span class="sep">·</span>
-<a href="https://www.linkedin.com/in/john-schneider-3aa6a9439/" target="_blank" rel="noopener">LinkedIn</a><span class="sep">·</span>
-<a href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener">Instagram</a>
+<a class="ico" href="https://x.com/JohnSchnei99310" target="_blank" rel="noopener" aria-label="X / Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg></a>
+<a class="ico" href="https://www.linkedin.com/in/john-schneider-3aa6a9439/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a>
+<a class="ico" href="https://www.instagram.com/john.schnei/" target="_blank" rel="noopener" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" aria-hidden="true" focusable="false" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
 </div>
 </div>
 </section>
