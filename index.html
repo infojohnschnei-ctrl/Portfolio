@@ -46,22 +46,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero-bg{position:absolute;inset:0;z-index:-2;background:url(glow-bg.jpg) center/cover no-repeat;transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 40% at 50% 50%,rgba(8,8,8,.45),rgba(8,8,8,0) 75%),linear-gradient(rgba(10,10,10,.28),rgba(10,10,10,.28)),linear-gradient(to bottom,rgba(10,10,10,.2),rgba(10,10,10,0) 20%,rgba(10,10,10,0) 72%,var(--bg))}
 @keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
-.hero-inner{padding:140px 20px 120px;display:flex;flex-direction:column;align-items:center}
+.hero-inner{padding:132px 20px 72px;display:flex;flex-direction:column;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(14,14,14,.5);border:1px solid var(--line2);backdrop-filter:blur(10px);color:#D6D6D6;font-size:13px;transition:background .2s}
 .badge:hover{background:rgba(14,14,14,.75)}
 .badge b{background:#F2F2F2;color:#0A0A0A;border-radius:999px;padding:3px 10px;font-weight:500;font-size:12px}
 .hero h1{font-size:clamp(44px,7vw,96px);max-width:900px;margin-top:28px}
-.hero p{font-size:clamp(16px,1.4vw,18px);color:#C8C8C8;max-width:520px;margin:24px 0 0}
+.hero>.hero-inner>p{font-size:clamp(16px,1.4vw,18px);color:#C8C8C8;max-width:520px;margin:24px 0 0}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 
 /* clients */
-.clients{padding:56px 24px 0;text-align:center}
-.clients .mono{color:var(--dim);margin:0 0 26px}
+.clients{margin-top:clamp(64px,10vh,104px);text-align:center;width:100%}
+.clients .mono{color:var(--dim);margin:0 0 22px;font-size:11px;letter-spacing:.12em}
 .clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 72px}
 .clients img{display:block;width:auto;opacity:.72;transition:opacity .25s}
 .clients img:hover{opacity:1}
 .l-shell{height:38px}.l-parloa{height:30px}.l-highbeam{height:26px}.l-adobe{height:27px}
-.clients+section.block{padding-top:120px}
+.hero+section.block{padding-top:110px}
 @media(max-width:640px){.clients ul{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;gap:28px 56px}.l-shell{height:30px}.l-parloa{height:24px}.l-highbeam{height:21px}.l-adobe{height:22px}}
 
 /* work */
@@ -164,10 +164,7 @@ footer a:hover{color:var(--ink)}
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a class="btn btn-ghost" href="#work">See work</a>
 </div>
-</div>
-</section>
-
-<section class="clients" aria-label="Clients">
+<div class="clients" aria-label="Clients">
 <p class="mono">Trusted by</p>
 <ul>
 <li><img src="logo-shell.png" alt="Shell" class="l-shell"></li>
@@ -175,7 +172,11 @@ footer a:hover{color:var(--ink)}
 <li><img src="logo-adobe.png" alt="Adobe" class="l-adobe"></li>
 <li><img src="logo-highbeam.png" alt="Highbeam" class="l-highbeam"></li>
 </ul>
+</div>
+</div>
 </section>
+
+
 
 
 <section class="block" id="work"><div class="wrap">
